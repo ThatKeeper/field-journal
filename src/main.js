@@ -12,13 +12,20 @@ import './styles/desk.css';
 import './styles/book.css';
 import './styles/flow.css';
 import './styles/cover.css';
+import './styles/ui.css';
+import './styles/components.css';
+import './styles/guides.css';
+import './styles/designer.css';
 import './styles/responsive.css';
+import './styles/print.css';
 
 import { createShell } from './app/shell.js';
 import { startRouter } from './core/router.js';
 import { translateStatic } from './i18n/i18n.js';
 import { getSettings } from './settings/settings.js';
 import { on } from './core/events.js';
+import { registerServiceWorker } from './app/pwa.js';
+import { checkBackupReminder } from './app/reminders.js';
 
 function applyAppearance(s = getSettings()) {
   const root = document.documentElement;
@@ -32,3 +39,6 @@ on('settings:change', ({ settings }) => applyAppearance(settings));
 translateStatic();
 createShell(document.getElementById('app'));
 startRouter();
+registerServiceWorker();
+// Recordatorio de copia de seguridad, sin interrumpir el arranque
+setTimeout(checkBackupReminder, 4000);
