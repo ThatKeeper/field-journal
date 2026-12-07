@@ -1,0 +1,23 @@
+// Retos semanales tranquilos: uno de escritura, uno de dibujo y una idea de observación.
+// Se eligen según la semana del año, sin puntos ni recompensas.
+export const WEEKLY = [
+  { write: { es: 'Escribe una entrada que empiece por una hora exacta.', en: 'Write an entry that starts with an exact time.' }, draw: { es: 'Dibuja la taza o el vaso que más usas.', en: 'Draw the mug or glass you use most.' }, observe: { es: 'Fíjate en el cielo a la misma hora tres días seguidos.', en: 'Look at the sky at the same time three days in a row.' } },
+  { write: { es: 'Cuenta una conversación citando solo una frase.', en: 'Tell a conversation quoting only one sentence.' }, draw: { es: 'Dibuja una hoja de un árbol de tu calle.', en: 'Draw a leaf from a tree on your street.' }, observe: { es: 'Apunta los sonidos que oyes al despertar.', en: 'Note the sounds you hear when you wake up.' } },
+  { write: { es: 'Escribe una entrada de exactamente tres líneas.', en: 'Write an entry of exactly three lines.' }, draw: { es: 'Haz cinco siluetas rápidas de personas en un lugar público.', en: 'Make five quick silhouettes of people in a public place.' }, observe: { es: 'Mira qué llevan las personas en las manos.', en: 'Notice what people carry in their hands.' } },
+  { write: { es: 'Describe un lugar usando el olfato y el oído.', en: 'Describe a place using smell and hearing.' }, draw: { es: 'Dibuja tus zapatos.', en: 'Draw your shoes.' }, observe: { es: 'Busca un animal en tu día y apunta dónde estaba.', en: 'Find an animal in your day and note where it was.' } },
+  { write: { es: 'Escribe sobre algo que no salió como esperabas, con humor.', en: 'Write about something that didn\'t go as expected, with humor.' }, draw: { es: 'Dibuja una montaña o un edificio lejano desde tu ventana.', en: 'Draw a mountain or distant building from your window.' }, observe: { es: 'Fíjate en una puerta que veas a diario.', en: 'Notice a door you see every day.' } },
+  { write: { es: 'Termina tres entradas de forma distinta.', en: 'End three entries in different ways.' }, draw: { es: 'Practica el cubo y conviértelo en un libro.', en: 'Practice the cube and turn it into a book.' }, observe: { es: 'Apunta el precio de algo que compraste y por qué.', en: 'Note the price of something you bought and why.' } },
+  { write: { es: 'Retrata a alguien solo por un gesto.', en: 'Portray someone through a single gesture.' }, draw: { es: 'Dibuja la cara de alguien de memoria, en tres minutos.', en: 'Draw someone\'s face from memory, in three minutes.' }, observe: { es: 'Escucha cómo habla alguien: sus muletillas, su ritmo.', en: 'Listen to how someone talks: their fillers, their rhythm.' } },
+  { write: { es: 'Escribe una entrada en forma de carta.', en: 'Write an entry as a letter.' }, draw: { es: 'Dibuja un mapa de tu recorrido de hoy.', en: 'Draw a map of today\'s route.' }, observe: { es: 'Fíjate en qué cambia en tu calle de un día a otro.', en: 'Notice what changes on your street from one day to the next.' } },
+  { write: { es: 'Escribe sobre un recuerdo de infancia provocado por algo de hoy.', en: 'Write about a childhood memory triggered by something today.' }, draw: { es: 'Dibuja un objeto antiguo que tengas en casa.', en: 'Draw an old object you have at home.' }, observe: { es: 'Busca la luz más bonita del día y apunta la hora.', en: 'Find the nicest light of the day and note the time.' } },
+  { write: { es: 'Escribe una entrada sin adjetivos.', en: 'Write an entry without adjectives.' }, draw: { es: 'Dibuja un árbol completo con sus masas de follaje.', en: 'Draw a whole tree with its foliage masses.' }, observe: { es: 'Fíjate en las manos de alguien mientras habla.', en: 'Watch someone\'s hands while they talk.' } },
+  { write: { es: 'Pasa una entrada digital al cuaderno usando la guía física.', en: 'Copy a digital entry into the notebook using the physical guide.' }, draw: { es: 'Añade un dibujo pequeño en el margen de esa página.', en: 'Add a small drawing in that page\'s margin.' }, observe: { es: 'Relee una entrada de hace un mes.', en: 'Reread an entry from a month ago.' } },
+  { write: { es: 'Escribe sobre un día en el que «no pasó nada».', en: 'Write about a day when "nothing happened".' }, draw: { es: 'Dibuja lo que comiste hoy.', en: 'Draw what you ate today.' }, observe: { es: 'Apunta el tiempo que hace cada día de la semana.', en: 'Note the weather every day of the week.' } },
+];
+
+/** Reto de la semana actual (determinista). */
+export function currentChallenge(date = new Date()) {
+  const start = new Date(date.getFullYear(), 0, 1);
+  const week = Math.floor((date - start) / (7 * 864e5));
+  return { week: week + 1, ...WEEKLY[week % WEEKLY.length] };
+}

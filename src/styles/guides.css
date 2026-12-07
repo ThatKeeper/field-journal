@@ -1,0 +1,462 @@
+/* Guías: cuaderno físico, escritura, dibujo, inspiración, progreso. */
+
+.guide__h {
+  font-family: var(--font-title-sc);
+  font-weight: normal;
+  font-size: calc(1.2rem * var(--font-scale));
+  margin: 1.2rem 0 0.4rem;
+}
+.guide__p {
+  font-family: var(--font-title);
+  font-size: calc(1.04rem * var(--font-scale));
+  line-height: 1.55;
+  margin: 0 0 0.7rem;
+}
+.guide__list,
+.guide__steps {
+  font-family: var(--font-title);
+  font-size: calc(1.02rem * var(--font-scale));
+  line-height: 1.5;
+  padding-left: 1.3rem;
+  margin: 0 0 0.8rem;
+}
+.guide__list li,
+.guide__steps li {
+  margin-bottom: 0.3rem;
+}
+.guide__steps li::marker {
+  font-family: var(--font-title-sc);
+  color: var(--sepia);
+}
+.guide__steps--draw li {
+  cursor: default;
+}
+.guide__steps--draw li.is-current {
+  color: var(--ink);
+  background: rgba(124, 59, 43, 0.08);
+}
+.guide__tip {
+  font-family: var(--font-note);
+  font-size: calc(1.22rem * var(--font-scale));
+  color: var(--ink-soft);
+  line-height: 1.3;
+  margin: 0.8rem 0;
+  padding: 0.5rem 0.8rem;
+  border-left: 2px solid var(--sepia);
+  background: rgba(111, 84, 51, 0.07);
+}
+.guide__adapt {
+  margin: 1rem 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px dashed rgba(90, 64, 36, 0.45);
+  border-radius: 4px 2px 5px 3px;
+}
+.guide__adapt-title {
+  font-family: var(--font-title-sc);
+  margin: 0 0 0.3rem;
+}
+.guide__adapt ul {
+  font-family: var(--font-hand);
+  font-size: calc(1.05rem * var(--font-scale));
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.guide__table-wrap {
+  overflow-x: auto;
+  margin: 0.6rem 0 1rem;
+}
+.guide__table {
+  border-collapse: collapse;
+  font-family: var(--font-title);
+  font-size: calc(0.95rem * var(--font-scale));
+  width: 100%;
+}
+.guide__table th,
+.guide__table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid rgba(90, 64, 36, 0.25);
+}
+.guide__table th {
+  font-family: var(--font-title-sc);
+  font-weight: normal;
+}
+.guide__next {
+  margin: 1.6rem 0 0.4rem;
+  text-align: right;
+}
+
+/* Preguntas para escribir */
+.prompt-groups {
+  display: grid;
+  gap: 0.6rem;
+}
+.prompt-group {
+  border-bottom: 1px dotted rgba(90, 64, 36, 0.3);
+  padding-bottom: 0.4rem;
+}
+.prompt-group > summary {
+  cursor: pointer;
+  font-family: var(--font-title);
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+.prompts__list--static {
+  list-style: '— ';
+}
+
+/* Materiales */
+.materials__list {
+  list-style: none;
+  margin: 0 0 0.8rem;
+  padding: 0;
+}
+.materials__item {
+  padding: 0.4rem 0;
+  border-bottom: 1px dotted rgba(90, 64, 36, 0.3);
+}
+.materials__item p {
+  font-family: var(--font-title);
+  font-size: calc(0.98rem * var(--font-scale));
+  margin: 0.15rem 0 0 1.7rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+.materials__check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  cursor: pointer;
+  font-family: var(--font-title);
+}
+.materials__check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--sepia);
+}
+.materials__check small {
+  font-family: var(--font-note);
+  color: var(--pencil);
+  margin-left: auto;
+}
+
+/* Esquemas de composición */
+.diagram {
+  width: 100%;
+  max-width: 11rem;
+  margin: 0.6rem auto;
+}
+.diagram--double {
+  max-width: 18rem;
+}
+.diagram--double svg {
+  aspect-ratio: 140 / 100;
+}
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dg-page {
+  fill: rgba(255, 250, 238, 0.55);
+  stroke: var(--pencil);
+  stroke-width: 0.6;
+}
+.dg-text,
+.dg-note {
+  stroke: var(--pencil-light);
+  stroke-width: 0.6;
+  fill: none;
+}
+.dg-note {
+  stroke-dasharray: 1.2 0.8;
+}
+.dg-title {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.dg-sep {
+  stroke: var(--sepia);
+  stroke-width: 0.5;
+  stroke-dasharray: 2 1;
+}
+.dg-photo {
+  fill: rgba(90, 64, 36, 0.14);
+  stroke: var(--pencil);
+  stroke-width: 0.5;
+}
+.dg-draw {
+  fill: none;
+  stroke: var(--sepia);
+  stroke-width: 0.5;
+  stroke-dasharray: 1.5 1;
+}
+.dg-draw-art {
+  fill: none;
+  stroke: var(--sepia);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+
+/* Escritura */
+.toc-mini {
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  padding-left: 1.1rem;
+  columns: 2;
+  column-gap: 1.4rem;
+}
+.toc-mini a {
+  color: var(--ink-soft);
+}
+.technique {
+  margin-bottom: 1.4rem;
+}
+.example {
+  margin: 0.5rem 0 0.8rem;
+  padding: 0.6rem 0.9rem;
+  background: rgba(255, 250, 238, 0.45);
+  border-left: 2px solid var(--pencil-light);
+}
+.example__label {
+  font-family: var(--font-title-sc);
+  font-size: 0.85rem;
+  color: var(--pencil);
+  margin: 0 0 0.2rem;
+}
+.example__text {
+  margin: 0;
+}
+.exercise {
+  margin: 0 0 1.4rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(90, 64, 36, 0.25);
+}
+.exercise.is-done .exercise__head h3,
+.exercise.is-done .exercise__head .sheet-title {
+  text-decoration: line-through;
+  text-decoration-color: rgba(90, 64, 36, 0.45);
+}
+.exercise__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.8rem;
+}
+.exercise__head h3 {
+  font-family: var(--font-title);
+  font-weight: normal;
+  font-size: calc(1.2rem * var(--font-scale));
+  margin: 0;
+}
+.exercise__row {
+  font-family: var(--font-title);
+  line-height: 1.45;
+  margin: 0.3rem 0;
+}
+.exercise__row strong {
+  font-family: var(--font-title-sc);
+  font-weight: normal;
+}
+.exercise__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+}
+
+/* Dibujo */
+.level {
+  margin: 0.8rem 0;
+}
+.level__title {
+  font-family: var(--font-title-sc);
+  font-weight: normal;
+  font-size: calc(1.05rem * var(--font-scale));
+  margin: 0 0 0.2rem;
+  color: var(--sepia);
+}
+.level__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.level__list a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.35rem 0.2rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-title);
+  min-height: 40px;
+  border-bottom: 1px dotted rgba(90, 64, 36, 0.25);
+}
+.level__list a:hover {
+  background: rgba(120, 88, 48, 0.08);
+}
+.level__list a[aria-current='page'] {
+  color: var(--faded-red);
+}
+.level__list .is-done {
+  color: var(--pencil);
+}
+.level__check {
+  width: 1rem;
+  color: var(--sepia);
+}
+.level__list .difficulty {
+  margin-left: auto;
+}
+.ref-frame {
+  background: #fbf6ea;
+  box-shadow: 0 2px 8px rgba(40, 25, 10, 0.25);
+  padding: 0.6rem;
+  margin: 0.4rem 0 0.8rem;
+  color: var(--pencil);
+}
+.ref {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ref .c {
+  stroke-width: 0.8;
+  stroke-dasharray: 3 2.5;
+  opacity: 0.55;
+}
+.ref .s {
+  stroke-width: 1;
+  opacity: 0.85;
+}
+.ref .b {
+  stroke-width: 1.8;
+}
+.ref .i {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.7;
+}
+.ref-step {
+  transition: opacity 0.3s;
+}
+.ref-step.is-old {
+  opacity: 0.38;
+}
+.ref-step.is-new {
+  color: var(--ink);
+}
+.step-btns {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  margin: 0.3rem 0;
+}
+.step-btns .pad__tool[aria-pressed='true'] {
+  background: var(--ink-soft);
+  color: var(--paper-light);
+}
+.drawing-ex .sheet-title {
+  margin-bottom: 0.2rem;
+}
+
+/* Progreso */
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  max-width: 20rem;
+  margin: 0.4rem 0;
+}
+.cal__name {
+  font-family: var(--font-title-sc);
+  font-size: 0.72rem;
+  color: var(--pencil);
+  text-align: center;
+}
+.cal__cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  color: var(--pencil);
+  border: 1px solid rgba(90, 64, 36, 0.18);
+  text-decoration: none;
+}
+.cal__cell.is-empty {
+  border-color: transparent;
+}
+.cal__cell.is-on {
+  color: var(--ink);
+  border-color: var(--sepia);
+  background: radial-gradient(circle, rgba(124, 59, 43, 0.22) 0 45%, transparent 47%);
+}
+.challenge-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0.8rem;
+}
+.challenge-list li {
+  border-bottom: 1px dotted rgba(90, 64, 36, 0.3);
+}
+.challenge-list .fav {
+  align-items: flex-start;
+  padding: 0.35rem 0;
+  line-height: 1.4;
+}
+.challenge-list .fav input {
+  margin-top: 0.2rem;
+  flex: none;
+}
+
+/* Guía para el cuaderno e ideas */
+.guide-dialog__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+.guide-form__preview {
+  position: sticky;
+  top: 0;
+}
+.guide-form .inp--area {
+  min-height: 3rem;
+}
+@media (max-width: 700px) {
+  .guide-dialog__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guide-form__preview {
+    position: static;
+  }
+}
+.ideas {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.8rem;
+}
+.ideas li {
+  padding: 0.4rem 0;
+  border-bottom: 1px dotted rgba(90, 64, 36, 0.3);
+  font-family: var(--font-title);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.4rem;
+  align-items: baseline;
+}
+.ideas small {
+  font-family: var(--font-note);
+  color: var(--pencil);
+  font-size: 1.05rem;
+}
+.ideas .ink-link {
+  margin-left: auto;
+}
