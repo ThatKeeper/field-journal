@@ -1,18 +1,20 @@
 // Cómo se ve una entrada dentro del libro.
-// Entrada (campos opcionales salvo id/date):
-// { id, date:'YYYY-MM-DD', title, body, location, people:[], mood, tags:[],
-//   category, favorite, media:[{ id, kind:'photo'|'drawing', src, width, height, caption }], notes }
+// media: [{ id, kind, src, width, height, caption, name }] ya resuelto a URLs.
 import { h } from '../core/dom.js';
 import { t, formatDate } from '../i18n/i18n.js';
 import { divider } from '../art/sketches.js';
 
-export function renderEntry(entry, { index = 0 } = {}) {
-  const paragraphs = (entry.body || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
-  const media = entry.media || [];
+const SHOWN_KINDS = new Set(['photo', 'drawing', 'scan', 'reference']);
+
+export function renderEntry(entry, { index = 0, media = [], categoryLabel = '', actions = null } = {}) {
+  const paragraphs = (entry.body || entry.raw?.free || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  const images = media.filter((m) => SHOWN_KINDS.has(m.kind));
+  const docs = media.filter((m) => m.kind === 'document');
+
   // Las imágenes se intercalan entre párrafos para que no queden todas al final.
   const slots = new Map();
-  media.forEach((m, i) => {
-    const at = paragraphs.length ? Math.min(paragraphs.length - 1, Math.round(((i + 1) * paragraphs.length) / (media.length + 1)) - 1) : -1;
+  images.forEach((m, i) => {
+    const at = paragraphs.length ? Math.min(paragraphs.length - 1, Math.round(((i + 1) * paragraphs.length) / (images.length + 1)) - 1) : -1;
     if (!slots.has(at)) slots.set(at, []);
     slots.get(at).push(m);
   });
@@ -29,31 +31,43 @@ export function renderEntry(entry, { index = 0 } = {}) {
     entry.people?.length && t('diary.with', { people: listFormat(entry.people) }),
   ].filter(Boolean);
 
-  return h('article', { class: 'entry', dataset: { anchor: entry.id } },
+  const physical = entry.physical?.status === 'done'
+    ? t('diary.inNotebook', { page: entry.physical.page || '?' })
+    : entry.physical?.status === 'progress' ? t('diary.inProgress') : '';
+
+  return h('article', { class: `entry ${entry.favorite ? 'entry--favorite' : ''}`, dataset: { anchor: entry.id } },
     h('header', { class: 'entry__head' },
-      h('p', { class: 'entry__date' }, formatDate(entry.date)),
-      entry.title ? h('h2', { class: 'entry__title' }, entry.title) : null,
+      h('p', { class: 'entry__date' },
+        formatDate(entry.date),
+        categoryLabel ? h('span', { class: 'entry__cat' }, ` · ${categoryLabel}`) : null),
+      entry.title ? h('h2', { class: 'entry__title' }, entry.favorite ? h('span', { class: 'entry__star', title: t('diary.favorite') }, '✶ ') : null, entry.title) : null,
       meta.length ? h('p', { class: 'entry__meta' }, meta.join(' · ')) : null,
     ),
     h('div', { class: 'entry__body' }, body),
-    entry.mood || entry.tags?.length
+    docs.length
+      ? h('p', { class: 'entry__docs' }, t('diary.attached'), ' ',
+        docs.map((d, i) => [i ? ', ' : '', h('a', { href: d.src, download: d.name || 'archivo' }, d.name || t('att.kinds.document'))]))
+      : null,
+    entry.mood || entry.tags?.length || physical
       ? h('p', { class: 'entry__aside' },
         entry.mood ? h('span', { class: 'entry__mood' }, t('diary.mood', { mood: entry.mood })) : null,
-        entry.tags?.length ? h('span', { class: 'entry__tags' }, entry.tags.map((x) => `#${x}`).join('  ')) : null)
+        entry.tags?.length ? h('span', { class: 'entry__tags' }, entry.tags.map((x) => `#${x}`).join('  ')) : null,
+        physical ? h('span', { class: 'entry__physical' }, physical) : null)
       : null,
+    actions,
     h('div', { class: 'entry__end', html: divider }),
   );
 }
 
 function figure(m, i) {
   const tilt = [-1.6, 1.1, -0.7, 1.8][i % 4];
-  return h('figure', { class: `entry__figure entry__figure--${m.kind || 'photo'}`, style: { '--tilt': `${tilt}deg` } },
+  const kind = m.kind === 'drawing' ? 'drawing' : 'photo';
+  return h('figure', { class: `entry__figure entry__figure--${kind}`, style: { '--tilt': `${kind === 'drawing' ? 0 : tilt}deg` } },
     h('img', {
       src: m.src,
       alt: m.caption || '',
       width: m.width || null,
       height: m.height || null,
-      loading: 'lazy',
       decoding: 'async',
     }),
     m.caption ? h('figcaption', {}, m.caption) : null,

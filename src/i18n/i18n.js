@@ -38,6 +38,12 @@ export function t(key, vars) {
   return value;
 }
 
+/** Contenido bilingüe { es, en } → texto en el idioma activo. */
+export function L(obj) {
+  if (obj == null || typeof obj !== 'object') return obj ?? '';
+  return obj[getLang()] ?? obj.es ?? '';
+}
+
 /** Locale para Intl (fechas, números). */
 export function locale() {
   return getLang() === 'en' ? 'en-US' : 'es-419';

@@ -153,7 +153,7 @@ async function show(route, { force = false } = {}) {
 
   const token = ++current.token;
   const section = sectionById(id);
-  const mod = section.load ? await section.load() : await import('../views/placeholder-view.js');
+  const mod = await section.load();
   if (token !== current.token) return; // otra navegación llegó antes
 
   teardown();
@@ -163,7 +163,26 @@ async function show(route, { force = false } = {}) {
   current.id = id;
   current.paramsKey = key;
   markActive(id);
-  current.cleanup = mod.mount(els.pages, { section, params: route.params, query: route.query, controls: els.controls }) || null;
+  setCleanup(token, mod.mount(els.pages, { section, params: route.params, query: route.query, controls: els.controls }));
+}
+
+// mount() puede devolver la función de limpieza o una promesa de ella.
+function setCleanup(token, result) {
+  if (typeof result === 'function') current.cleanup = result;
+  else if (result && typeof result.then === 'function') {
+    result.then((fn) => {
+      if (typeof fn !== 'function') return;
+      if (token === current.token) current.cleanup = fn;
+      else fn();
+    });
+  } else current.cleanup = null;
+}
+
+/** Cambia la URL sin volver a montar la vista (p. ej. tras guardar una entrada nueva). */
+export function replaceRoute(path) {
+  history.replaceState(null, '', '#/' + path);
+  const r = parseHash();
+  current.paramsKey = r.params.join('/') + '?' + new URLSearchParams(r.query);
 }
 
 async function mountCover() {
