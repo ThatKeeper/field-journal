@@ -1,0 +1,135 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Accesibilidad */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 100;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.4rem 0.8rem;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px dashed var(--faded-red);
+  outline-offset: 3px;
+}
+
+/* Papel genérico */
+.paper {
+  background-color: var(--paper);
+  background-image: var(--grain);
+  color: var(--ink);
+}
+
+/* Textos */
+.hand {
+  font-family: var(--font-hand);
+  font-size: calc(1.15rem * var(--font-scale));
+  line-height: 1.5;
+}
+.hand--pencil {
+  color: var(--pencil);
+}
+
+/* Botones: sin cajas modernas. Uno "sin nada" y uno "a tinta". */
+.btn-plain {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0.35rem 0.5rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+}
+.btn-plain:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.btn-ink {
+  appearance: none;
+  background: transparent;
+  border: 1.5px solid currentColor;
+  border-radius: 3px 5px 2px 6px / 5px 2px 6px 3px;
+  padding: 0.55rem 1.3rem;
+  font-family: var(--font-title-sc);
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  min-height: 44px;
+  transition: background-color 0.2s;
+}
+.btn-ink:hover {
+  background: rgba(60, 40, 20, 0.08);
+}
+
+.ink-link {
+  font-family: var(--font-note);
+  font-size: calc(1.4rem * var(--font-scale));
+  color: var(--faded-red);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.ink-link:hover {
+  color: var(--ink);
+}

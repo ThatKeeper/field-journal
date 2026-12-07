@@ -1,0 +1,127 @@
+/* Una sola página: teléfonos y tablets en vertical */
+@media (max-width: 899px), (orientation: portrait) and (max-width: 1100px) {
+  .desk {
+    overflow-y: auto;
+  }
+  .deskbar {
+    position: sticky;
+    top: 0;
+    left: auto;
+    padding: 0.2rem 0.4rem 0.2rem 0.9rem;
+    background: rgba(28, 20, 14, 0.92);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+  .deskbar__title,
+  .deskbar__menu {
+    display: inline-flex;
+  }
+  .desk[data-mode='cover'] .deskbar__title {
+    visibility: hidden;
+  }
+
+  .book-wrap {
+    justify-content: flex-start;
+    padding: 0.6rem 0.5rem 0.4rem;
+  }
+  .book {
+    --cover-pad: 6px;
+    --page-w: calc(100vw - 1rem - 2 * var(--cover-pad));
+    --page-h: auto;
+    width: 100%;
+    max-width: 44rem;
+  }
+  @media (min-width: 640px) {
+    .book {
+      --page-w: calc(min(100vw - 1rem, 44rem) - 2 * var(--cover-pad));
+    }
+  }
+  .book__spine,
+  .tabs {
+    display: none;
+  }
+  .book__pages {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .book__pages::before {
+    display: none;
+  }
+  .page--left,
+  .page--right,
+  .flow__page--left {
+    grid-column: 1;
+    grid-row: auto;
+    border-radius: 3px;
+    box-shadow: inset 0 0 50px rgba(120, 88, 48, 0.24), 1px 2px 0 #cdb88f, 2px 3px 0 #bea87c;
+  }
+  .sheet {
+    overflow: visible;
+    padding: 1.6rem 1.3rem 2rem;
+  }
+  .sheet + .sheet {
+    margin-top: 0.6rem;
+  }
+  .section-head__art {
+    margin-top: 1.4rem;
+  }
+
+  /* Diario: una página de alto fijo que llena la pantalla */
+  .book[data-section='diario'] .book__pages {
+    height: calc(100dvh - 3.2rem - 3.4rem - 1.2rem - 2 * var(--cover-pad));
+    min-height: 26rem;
+  }
+  .is-reading .book[data-section='diario'] .book__pages {
+    height: calc(100dvh - 1.4rem - 2 * var(--cover-pad));
+  }
+  .flow {
+    --spread: 0;
+    grid-template-columns: 1fr;
+  }
+  .flow__page--right {
+    display: none;
+  }
+  .flow__page--left .flow__viewport,
+  .leaf__face--l .flow__viewport {
+    left: 7%;
+    right: 7%;
+    top: 5.5%;
+    bottom: 7.5%;
+  }
+  .flow__page--left .flow__folio,
+  .leaf__face--l .flow__folio {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .leaf {
+    width: 100%;
+  }
+  .flow__zone {
+    width: 9%;
+  }
+
+  .ctrl__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .diary-controls {
+    gap: 0.4rem;
+  }
+  .ctrl--reading {
+    margin-left: 0.4rem;
+  }
+  .ctrl__pages {
+    min-width: 6.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .drawer__sheet,
+  .cover__board {
+    transition: none;
+    animation: none;
+  }
+}

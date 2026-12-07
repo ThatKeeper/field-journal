@@ -1,0 +1,46 @@
+:root {
+  /* Tintas */
+  --ink: #2b231b;
+  --ink-soft: #3d342a;
+  --pencil: #575048;
+  --pencil-light: #847a6e;
+  --sepia: #6f5433;
+  --faded-red: #7c3b2b;
+
+  /* Papel */
+  --paper: #ece0c4;
+  --paper-light: #f3ead5;
+  --paper-dark: #d9c7a1;
+  --paper-edge: #c2ab80;
+  --photo-border: #f5eee0;
+
+  /* Mesa y encuadernación */
+  --desk: #231a13;
+  --desk-light: #33271d;
+  --leather: #4b3322;
+  --leather-dark: #2e2015;
+  --leather-light: #6a4a31;
+  --cream-on-dark: #e3d3b4;
+
+  /* Tipografías */
+  --font-title: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
+  --font-title-sc: 'IM Fell English SC', 'IM Fell English', Georgia, serif;
+  --font-hand: 'Kalam', 'Segoe Print', 'Bradley Hand', cursive;
+  --font-note: 'Caveat', 'Segoe Print', cursive;
+  --font-scale: 1;
+
+  /* Libro */
+  --spine: 18px;
+  --page-ratio: 0.72;
+  --turn-ms: 620ms;
+
+  /* Texturas */
+  --grain: url('../assets/paper-grain.svg');
+  --stain: url('../assets/paper-stain.svg');
+  --wood: url('../assets/wood.svg');
+  --leather-tex: url('../assets/leather.svg');
+}
+
+:root[data-entry-font='caveat'] {
+  --font-hand: 'Caveat', 'Segoe Print', cursive;
+}

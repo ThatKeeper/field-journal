@@ -1,0 +1,21 @@
+{
+  "name": "diario-de-campo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Diario de campo: diario personal digital y guía para llevar un diario físico, inspirado en el diario de Arthur Morgan.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/im-fell-english": "^5.3.1",
+    "@fontsource/im-fell-english-sc": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}

@@ -1,0 +1,236 @@
+/* El libro abierto: encuadernación, lomo, dos páginas y pestañas de índice */
+.book {
+  --cover-pad: 11px;
+  --page-h: min(calc(100dvh - 6.2rem), calc((100vw - 18rem - 2 * var(--cover-pad) - var(--spine)) / 2 / var(--page-ratio)), 62rem);
+  --page-w: calc(var(--page-h) * var(--page-ratio));
+  position: relative;
+  padding: var(--cover-pad);
+  border-radius: 6px 8px 8px 6px;
+  background-color: var(--leather);
+  background-image: var(--leather-tex);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 220, 170, 0.08);
+}
+.is-reading .book {
+  --page-h: min(calc(100dvh - 2.6rem), calc((100vw - 4rem - 2 * var(--cover-pad) - var(--spine)) / 2 / var(--page-ratio)), 70rem);
+}
+
+.book__pages {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--page-w) var(--spine) var(--page-w);
+  height: var(--page-h);
+  outline: none;
+}
+
+/* Lomo: el pliegue entre ambas páginas */
+.book__spine {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  top: var(--cover-pad);
+  bottom: var(--cover-pad);
+  left: calc(var(--cover-pad) + var(--page-w) - 6px);
+  width: calc(var(--spine) + 12px);
+  background: linear-gradient(to right,
+      rgba(70, 48, 25, 0) 0%,
+      rgba(70, 48, 25, 0.28) 28%,
+      rgba(40, 26, 12, 0.55) 50%,
+      rgba(70, 48, 25, 0.28) 72%,
+      rgba(70, 48, 25, 0) 100%);
+}
+.book__pages::before {
+  /* papel continuo bajo el lomo */
+  content: '';
+  grid-column: 2;
+  grid-row: 1;
+  background: var(--paper-dark);
+}
+
+/* Página */
+.page {
+  position: relative;
+  grid-row: 1;
+  min-width: 0;
+  background-color: var(--paper);
+  background-image: var(--grain), var(--stain);
+  background-size: 320px 320px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  color: var(--ink);
+}
+.page--right,
+.flow__page--right,
+.leaf__face--r {
+  /* la mancha no se repite igual en ambas páginas */
+  background-position: 0 0, 100% 0;
+  background-size: 320px 320px, 140% 120%;
+}
+:root[data-texture='soft'] .page {
+  background-image: var(--grain);
+}
+:root[data-texture='none'] .page {
+  background-image: none;
+}
+.page--left,
+.flow__page--left {
+  grid-column: 1;
+  border-radius: 3px 0 0 3px;
+  box-shadow:
+    inset -18px 0 22px -16px rgba(50, 32, 15, 0.5),
+    inset 0 0 60px rgba(120, 88, 48, 0.24),
+    -1px 1px 0 #dccaa5,
+    -2px 2px 0 #cdb88f,
+    -3px 3px 0 #bea87c;
+}
+.page--right,
+.flow__page--right {
+  grid-column: 3;
+  border-radius: 0 3px 3px 0;
+  box-shadow:
+    inset 18px 0 22px -16px rgba(50, 32, 15, 0.5),
+    inset 0 0 60px rgba(120, 88, 48, 0.24),
+    1px 1px 0 #dccaa5,
+    2px 2px 0 #cdb88f,
+    3px 3px 0 #bea87c;
+}
+
+/* Páginas de sección (no el diario): cada una se desplaza por dentro */
+.sheet {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 7% 9% 8%;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(90, 64, 36, 0.4) transparent;
+}
+
+.section-head {
+  text-align: center;
+  padding-top: 6%;
+}
+.section-head__icon .sketch {
+  width: 4.2rem;
+  margin: 0 auto 0.6rem;
+  color: var(--ink-soft);
+}
+.section-head__title {
+  font-family: var(--font-title-sc);
+  font-weight: normal;
+  font-size: calc(2.1rem * var(--font-scale));
+  line-height: 1.1;
+  margin: 0 0 0.6rem;
+}
+.section-head__blurb {
+  font-family: var(--font-note);
+  font-size: calc(1.45rem * var(--font-scale));
+  color: var(--pencil);
+  line-height: 1.25;
+  margin: 0 auto;
+  max-width: 22ch;
+}
+.section-head__art {
+  margin-top: 12%;
+  color: var(--pencil);
+  opacity: 0.75;
+}
+
+.blank-note {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 0.2rem;
+}
+.blank-note p {
+  margin: 0;
+}
+.blank-note .divider {
+  width: 60%;
+  margin: 1rem auto;
+  color: var(--sepia);
+}
+
+/* Pestañas de índice que asoman por el borde derecho */
+.tabs {
+  position: absolute;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  left: calc(100% - 4px);
+  width: 9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  z-index: -1;
+}
+.tab {
+  flex: 1;
+  max-height: 3.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.4rem 0 1.5rem;
+  background-color: var(--paper-dark);
+  background-image: var(--grain);
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-radius: 0 7px 7px 0;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4), inset 6px 0 8px -6px rgba(0, 0, 0, 0.35);
+  transform: translateX(-0.9rem);
+  transition: transform 0.18s ease-out, background-color 0.18s;
+}
+.tab:nth-child(odd) {
+  background-color: #d3bf96;
+}
+.tab:hover,
+.tab:focus-visible {
+  transform: translateX(-0.4rem);
+}
+.tab[aria-current='page'] {
+  transform: translateX(0);
+  background-color: var(--paper);
+  color: var(--ink);
+}
+.tab__icon {
+  flex: none;
+  width: 1.55rem;
+}
+.tab__label {
+  font-family: var(--font-note);
+  font-size: 1.12rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Controles bajo el libro */
+.book__controls {
+  min-height: 3.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.diary-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-family: var(--font-title-sc);
+  color: var(--cream-on-dark);
+}
+.ctrl .sketch {
+  width: 2.6rem;
+}
+.ctrl--reading .sketch {
+  width: 1.8rem;
+}
+.ctrl__pages {
+  min-width: 9rem;
+  text-align: center;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+.ctrl--reading {
+  margin-left: 1.5rem;
+  opacity: 0.75;
+}
