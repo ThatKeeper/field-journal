@@ -1,0 +1,13 @@
+name = "diario-de-campo-proxy"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Cambia "TU-USUARIO" por tu usuario de GitHub. Deja localhost solo si pruebas en local.
+ALLOWED_ORIGINS = "https://TU-USUARIO.github.io,http://localhost:5173"
+ALLOWED_MODELS = "claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5"
+MAX_TOKENS = "16000"
+
+# Secretos (no los escribas aquí):
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put PROXY_TOKEN

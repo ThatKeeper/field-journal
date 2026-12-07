@@ -12,6 +12,18 @@ export const DEFAULTS = Object.freeze({
   fontScale: 1, // 0.9 – 1.3
   entryFont: 'kalam', // kalam | caveat
   paperTexture: 'normal', // none | soft | normal
+  // Narración
+  defaultLength: 'auto', // auto | short | normal | long
+  defaultInstructions: '',
+  // Asistente (IA). 'none' = modo manual: nada sale del navegador.
+  aiProvider: 'none', // none | proxy | direct
+  aiProxyUrl: '',
+  aiProxyToken: '', // token compartido del proxy: NO es secreto (cualquiera con acceso al navegador lo ve)
+  aiModel: 'claude-opus-5-5',
+  aiIncludeRecent: false, // enviar entradas recientes como referencia de estilo
+  // Copias de seguridad
+  backupReminderDays: 14, // 0 = sin recordatorio
+  lastBackupAt: 0,
 });
 
 function detectLang() {
@@ -51,8 +63,9 @@ export function setSetting(key, value) {
 }
 
 export function resetSettings() {
-  const lang = current.lang;
-  current = { ...DEFAULTS, lang };
+  // Conserva idioma y la fecha de la última copia (es un dato, no una preferencia)
+  const { lang, lastBackupAt } = current;
+  current = { ...DEFAULTS, lang, lastBackupAt };
   localStorage.setItem(KEY, JSON.stringify(current));
   emit('settings:change', { key: '*', settings: current });
 }
